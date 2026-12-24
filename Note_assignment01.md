@@ -1,15 +1,18 @@
-1.Unicode
+# Unicode
+1. 基础概念
+   - 作用：映射字符 ↔ 整型码点；Unicode 17.0 范围：`0 ~ 159801`
+   - 互转：
+     - `ord("牛")` → 拿到字符的码点
+     - `chr(29275)` → 用码点转回字符
+   - 输出区别：
+     - `repr()`：给程序员调试看的原始表示
+     - `print()`：输出到终端的展示形式
 
-(1) 映射字符串和整型码点,范围是0-159801（Unicode 17.0），来回转换方法:
-  ord("牛")
-  chr(29275)
-  输出方法
-  repr()	返回便于程序员识别和调试的表示形式
-  print()	将内容输出到终端
-
-(2) 空字符串\\x00，合法也算长度，但是不占位置
-text = "this is a test" + chr(0) + "string"
-print(repr(text))   #'this is a test\x00string'
-print(text)      # this is a teststring
-print(len(text)) #21, 字符串的空格，chr(0) 也会被计算在内
-
+2. 空字符 `\x00`（`chr(0)`）
+   - 属于合法字符，会计入 `len()` 长度
+   - 终端打印时不会显示占位
+   ```python
+   text = "this is a test" + chr(0) + "string"
+   print(repr(text))   # 'this is a test\x00string'
+   print(text)          # this is a teststring
+   print(len(text))     # 21，空格、chr(0) 都统计在内
